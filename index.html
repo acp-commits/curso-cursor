@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>curso-cursor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b1f2a;
+      --foam: #e8f4f2;
+      --lagoon: #1a7a6d;
+      --lagoon-deep: #0f4f48;
+      --sun: #f0b429;
+      --mist: rgba(232, 244, 242, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Sora", sans-serif;
+      color: var(--foam);
+      background:
+        radial-gradient(ellipse 90% 70% at 15% 10%, rgba(240, 180, 41, 0.22), transparent 55%),
+        radial-gradient(ellipse 80% 60% at 90% 85%, rgba(26, 122, 109, 0.45), transparent 50%),
+        linear-gradient(165deg, #062029 0%, #0b3a3a 42%, #0a2a28 100%);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      padding: clamp(2rem, 6vw, 5rem);
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232, 244, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 244, 242, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+      pointer-events: none;
+      animation: drift 18s linear infinite;
+    }
+
+    @keyframes drift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 48px 48px, 48px 48px; }
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.1s;
+    }
+
+    .brand span {
+      color: var(--sun);
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-weight: 500;
+      max-width: 18ch;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.25s;
+    }
+
+    .lede {
+      max-width: 34ch;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: rgba(232, 244, 242, 0.82);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.4s;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--sun);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.9rem 1.35rem;
+      border-radius: 0.35rem;
+      width: fit-content;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.55s;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      background: #ffc94a;
+    }
+
+    .glow {
+      position: absolute;
+      width: min(48vw, 420px);
+      height: min(48vw, 420px);
+      right: -6%;
+      top: 18%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 122, 109, 0.55), transparent 70%);
+      filter: blur(8px);
+      animation: pulse 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.5rem;
+      left: clamp(2rem, 6vw, 5rem);
+      font-size: 0.85rem;
+      color: rgba(232, 244, 242, 0.55);
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.7s;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="brand">curso<span>-cursor</span></p>
+    <h1>Tu primera página con un Cloud Agent</h1>
+    <p class="lede">Esto no es GitHub: es una página web real, creada y publicada desde Cursor.</p>
+    <a class="cta" href="https://cursor.com/learn" target="_blank" rel="noopener">Ir al curso oficial</a>
+    <footer>Creado el 30 de noviembre de 2026 · America/Panama</footer>
+  </main>
+</body>
+</html>
